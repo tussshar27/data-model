@@ -1,0 +1,61 @@
+
+Q. Star schema, snowflake schema, or one big table: when would you choose each?
+star schema: a fact table in the middle and dedormalized dimensions around it. easy to understand, easy and default for BI tools.
+snowflake schema: normalized dimensions. less duplicates more joins, today storage is really cheap so I will use when dimension is really hugh.
+
+one big table: combining attributes of fact and dimensions to create a single wide table. instead of maintaing seperate facts and dimensions , you denormalize it. useful for building datasets for a specific dashboards. when query simplicity is important. when data is connsumed by tools or users.
+advantages:
+no heavy joins required.
+simple sql.
+convenient for BI.
+
+disadvantages:
+data redundancy.
+increased storage.
+
+If an interviewer asks, "Star Schema, Snowflake Schema, or One Big Table: when would you choose each?"
+
+You can answer:
+
+I would choose based on the analytical requirements.
+- Star Schema: My default choice for dimensional data warehouses because it offers a good balance between query performance, simplicity and maintainability.
+- Snowflake Schema: I would choose it when dimensions have complex hierarchies or significant redundancy that needs normalization.
+- One Big Table: I would choose it for specific reporting or dashboard use cases where a flattened dataset simplifies consumption and reduces join overhead.
+
+
+Real-world Data Engineering scenario
+Suppose you are developing a data warehouse using Azure Databricks and storing data in Delta Lake.
+
+You have:
+- 200 GB of daily input data.
+- Customer information.
+- Product information.
+- Transaction information.
+- Daily sales reporting requirements.
+How would you design it?
+
+My recommendation would be:
+Bronze Layer
+
+Raw source data stored in Delta/Parquet.
+
+Silver Layer
+
+Cleaned, validated and deduplicated datasets.
+
+Gold Layer
+Star Schema
+- Fact_Sales
+- Dim_Customer
+- Dim_Product
+- Dim_Date
+- Dim_Store
+
+
+BI Consumption
+
+Power BI connects to Gold tables for reporting and analytics.
+
+You could additionally create OBT tables for specific high-volume dashboards if query patterns justify them.
+
+
