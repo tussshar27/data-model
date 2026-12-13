@@ -1,3 +1,10 @@
+Q. A customer moves to a new city and the business wants the history. Implement SCD type 2.
+I maintain a dimension table with start_date, end_date and is_current columns. 
+Whenever an incoming record has a changed attribute, I compare it with the current target record. 
+If a change is detected, I expire the existing record by updating its end_date and current flag, and insert a new record with the updated attribute values. 
+This preserves historical information while maintaining the latest customer information.
+
+
 MERGE INTO dim_customer AS target
 
 USING (
