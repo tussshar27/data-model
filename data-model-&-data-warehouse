@@ -1,4 +1,7 @@
 https://chatgpt.com/share/6b1eb910-fa48-83ee-ab7f-19cdee2bd1aa
 
-PART 1: DATA MODEL
+DATA MODEL
 Data modelling is the process of designing how data should be stored, organised, connected, and accessed in a database.
+
+DATA WAREHOUSE 
+A Data Warehouse (DWH) is a centralised system that collects data from multiple sources, stores historical data and makes it available for reporting, analysis and business decision-making.
